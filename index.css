@@ -1,0 +1,285 @@
+.main{
+  width:100%;
+  height: 100%;
+}
+
+*{box-sizing: border-box;}
+
+body{
+  margin:0px;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.header{
+  display:flex;
+  width:100%;
+  height:250px;
+  justify-content:center;
+  align-items:center;
+  padding:10px;
+  background-color:#fae0bb;
+}
+
+.header-inner{
+  width:60%;
+  text-align: center;
+  font-family: ui-monospace;
+  font-size: 50px;
+  color:#560B18;
+
+}
+
+
+.icon{
+  width:1000px;
+  height:200px;
+  justify-content:center;
+}
+
+.icon path{
+  stroke:#941B31;
+  stroke-width:5px;
+  stroke-dashoffset:1250;
+  stroke-dasharray:1250;
+  animation:draw 9s ease forwards;
+}
+
+.menu {
+  background-color: #78783A;
+  display: flex;
+  justify-content: space-evenly;
+  width:100%;
+  padding: 10px;
+}
+
+
+.menu a {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  text-decoration: none;
+  padding: 8px 15px;
+  color: #D7CB91;
+  font-family: 'bem', serif;
+  z-index: 1;
+  transition: all 0.6s ease;
+}
+
+.menu .active a {
+  background-color: #8b9044;
+  border-radius: 3px;
+  
+}
+
+.menu a::before{
+  border-radius: 5px;
+  content: "";
+  position:absolute;
+  inset: 0;
+  background: #8b9044;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: 0.3s;
+  z-index: -1;
+}
+
+.menu a:hover::before{
+  transform: scaleX(1);
+}
+
+.menu a:hover{
+  color: #D7CB91;
+}
+
+.about {
+  background-color: #DDA993;         
+  padding:50px;
+  width:100%;
+}
+
+.innerabout{
+  flex-direction: row;
+  display: flex;
+  justify-content: center;   
+  position: relative; 
+  gap: 50px;       
+}
+.about-img {
+flex:1;
+}
+
+.about img {
+   width:100%;           
+  height: 450px;
+  object-fit:cover;
+  border-radius: 10px;      
+}
+
+.about-text {
+flex:1;
+ font-family: 'Old Standard TT', serif;
+ color:#560B18;
+}
+
+.about-text p {
+  font-size: 16;
+}
+
+.about-text h2 {
+  font-size: 30px; /* Added 'px' here */
+  font-family: 'bem', serif; /* Added a fallback 'serif' just in case */
+}
+
+
+
+
+.parallax1{
+  width:100%;
+  height:80vh;
+  background-image: url(abstract.jpg);
+  background-size:cover;
+  background-position:left;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.parallax2{
+  width:100%;
+  height:80vh;
+  background-image: url(doodle.jpg);
+  background-size:cover;
+  background-position:left;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.parallax3{
+  width:100%;
+  height:80vh;
+  background-image: url(hand.jpeg);
+  background-size:cover;
+  background-position:left;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+
+
+.bottomsection{
+  display:flex;
+  max-width: 100%;
+  gap:20px;
+  
+} 
+
+ .cards {
+ display:flex;
+  justify-content:space-evenly;
+  padding :20px;
+  text-align:center;
+  background-color:#DDA993;
+  width: 100%;
+}
+ 
+.card{
+  position: relative;
+  overflow: hidden;
+  background-color:#985254;
+  width:200px;
+  height:200px;
+  border-radius:10px;
+}
+
+.card-text {
+  position: absolute;
+  bottom: 80px;
+  left: 50px;
+  margin: 0;
+  font-size: 30px;
+  font-family: 'bem', serif;
+  color: #560B18;
+
+  opacity: 1;
+}
+
+.fade-in-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+
+  opacity: .2;
+  transform: scale(1);
+  transition: opacity 1s ease, transform 0.6s ease;
+}
+
+.card:hover .fade-in-image {
+  opacity: 1;
+  transform: scale(1);}
+
+  .contactme{
+display:flex;
+max-width:100%;
+height:222px;
+background-color:#fae0bb;
+font-size: larger;
+font-family: 'bem', serif;
+color: #560B18;
+text-decoration: underline;
+position: relative;
+}
+
+.txt{
+  position:relative;
+  z-index: 2;
+  padding: 20px;
+}
+
+#particles-js {
+  position:absolute;
+  top:0px;
+  left:0px;
+  height:100%;
+  width:100%;
+}
+
+
+
+@keyframes draw {
+  to {
+     stroke-dashoffset:0;
+  }
+}
+
+@font-face {
+    font-family: 'bem'; 
+    /* Make sure this path is correct relative to this CSS file */
+    src: url('BemirsDemoVersionRegular-L360Z.ttf') format('truetype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+@media (max-width: 768px) {
+  .innerabout {
+    flex-direction: column;
+    text-align: center;
+  }
+  .cards{
+    flex-direction: column;
+
+  }
+  .card{
+    width: 100%;
+    height: 80px;
+  }
+}
